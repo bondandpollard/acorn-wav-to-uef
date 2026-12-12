@@ -1,68 +1,47 @@
-# HELP for convert.sh
+# WAV-to-UEF conversion help
 
-How to convert a WAV file created from cassette tape to Uniform Emulator Format UEF 
-to run on the Acorn Electron / BBC Micro Emulator.
+This repository contains a working installation of Dominic Ford's Acorn Tape Reader for converting digital cassette recordings into Unified Emulator Format (UEF) tape images for the BBC Micro and Acorn Electron.
 
-1. Copy a WAV file to this acorn-wav-to-uef direcory.
-2. Run the following script:
+## Convert using convert.sh
 
-./convert.sh <filename>
+Install Python and the dependencies required by the [original utility](https://github.com/dcf21/acorn-tape-reader). From the repository root, using Git Bash or another Bash shell:
 
-Do not include the file extension.
-File are created in folder /uef.
+1. Copy the WAV file into the repository root (for example `aircraftid.wav`).
+2. Ensure the `uef/` directory exists.
+3. Run the wrapper with the filename without its extension:
 
+```bash
+mkdir -p uef
+bash convert.sh aircraftid
+```
 
+The output is `uef/aircraftid.uef`. Check the conversion messages for errors before using the file. The wrapper expects a root-directory WAV file, not a file in `wav/`.
 
-# Instructions for getting programs off cassette tape, and converting them to digital Wave WAV files:
-D:\users\ianbo\Documents\Business\Bond-and-Pollard\Admin\IT\source-repository\acorn-wav-to-uef\documents\Convert tape to PC emulator files.docx
+## Convert using separate WAV and UEF directories
 
+Alternatively, keep the original recordings in `wav/` and invoke Acorn Tape Reader directly:
 
-WAV files can be loaded onto the original microcomputers by playing them with your PC media player, 
-instead of using a tape recorder and cassette tape.
+```bash
+python acorn_tape_parse.py --input wav/aircraftid.wav --uef uef/aircraftid.uef
+```
 
-You run UEF files on Acorn Electron emulator Elkulator, or BeebEm BBC Micro emulator.
-There is also a BBC BASIC emulator that you can lets you load and run source code.
+This example uses the Aircraft Identifier recording included in the repository. Retain the original recording and avoid overwriting existing output that you wish to keep.
 
-# NB:
-Electron and BBC Micro software is not always cross-compatible.
+## Recovery and playback
 
+See the [illustrated Word guide](documents/Convert%20tape%20to%20PC%20emulator%20files.docx) and the [Acorn Software Recovery and Preservation guide](https://github.com/bondandpollard/bbc-basic/blob/main/RECOVERY.md) for the complete cassette-to-WAV-to-UEF-to-BASIC procedure.
 
-# Online Acorn software archive:
-http://www.stairwaytohell.com/ 
+WAV files can be played from a PC into the cassette input of the original microcomputer. UEF files can be loaded in [Elkulator](https://www.elkulator.acornelectron.co.uk/) or [BeebEm](http://www.mkw.me.uk/beebem/). Compatible BASIC programs can be listed in the emulator and saved as editable `.bas` files.
 
-We can:
+**NB:** BBC Micro and Electron software is not always cross-compatible. A tape image may contain multiple BASIC or machine-code files. The original WAV and UEF files should be retained for preservation.
 
-1. Convert software on cassette tape to digital WAV format that can by loaded onto the BBC Micro
-using a PC media player instead of a tape recorder. This preserves the software from tape failure.
-And it's easier.
+## Related conversion utilities
 
-2. Convert the WAV to UEF to run on PC emulators, Elkulator for the Acorn Electron,
-BeebEm for the BBC Micro.
+- [acorn-wav-to-basic](https://github.com/bondandpollard/acorn-wav-to-basic) — direct WAV-to-BASIC source conversion for a single complete standard cassette BASIC program. No intermediate UEF or emulator is needed.
+- [acorn-uef-to-wav](https://github.com/bondandpollard/acorn-uef-to-wav) — FreeUEF for generating cassette audio from UEF tape images.
 
-3. Download original 80s micro games from the Web and play them on PC emulators.
+## Further development
 
-4. If the UEF is a BASIC program we can extract the source code and save it as a .bas 
-file to load, edit and run on the BBC BASIC for Windows emulator.
+BeebEm has a tape-recording facility that can save BASIC programs to a UEF image. My earlier attempt to save an amended listing using `SAVE "MYFILE"` after selecting Record did not produce a working UEF. A reliable direct BASIC-to-UEF or BASIC-to-WAV converter is a separate development objective, not a feature of this utility.
 
-5. Convert UEF files back to WAV, replacing lost tape software and allowing us to run it on the 
-original BBC Micros.
-
-6. Amended the recovered BASIC code and run it on the BBC BASIC for Windows emulator.
-
-What I cannot do yet, as I don't know how:
-
-7. Save the amended source code from the BASIC emulator as a UEF to run on emulators.
-This would also allow me to convert the UEF to WAV to run on the original BBC Micro machines.
-
-That would be cool! It would close the loop. Imaging being able to bring programs you wrote in the 80s back from the dead
-on old tapes, get the BASIC code, run and modify it on a modern emulator, and turn it back into a tape file to run on the
-original 80s computer!
-
-The BeebEm emulator has a tape record facility, so you should be able to amend the BASIC code by editing it, then SAVE it
-after pressing the RECORD button in Tape Control:
-
-> SAVE "MYFILE"
-
-I have tried this, but the resulting UEF does not work.
-
-
+The [BBC BASIC archive](https://github.com/bondandpollard/bbc-basic) contains recovered software and links to the modern browser applications. [Stairway to Hell](http://www.stairwaytohell.com/) is an online Acorn software archive.
